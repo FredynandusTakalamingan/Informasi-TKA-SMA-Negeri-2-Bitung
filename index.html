@@ -36,10 +36,10 @@ a{text-decoration:none;color:inherit}
 .landing-page.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .landing-content{position:relative;z-index:2;padding:30px}
 .brand-mark{
-  width:72px;height:72px;border:1px solid rgba(255,255,255,.25);
-  border-radius:22px;display:grid;place-items:center;margin:0 auto 22px;
+  min-width:72px;padding:10px 20px;height:auto;border:1px solid rgba(255,255,255,.25);
+  border-radius:22px;display:inline-grid;place-items:center;margin:0 auto 22px;
   background:rgba(255,255,255,.10);backdrop-filter:blur(10px);
-  font-size:1.35rem;font-weight:900;
+  font-size:1.1rem;font-weight:900;letter-spacing:1px;
 }
 .eyebrow{font-size:.76rem;letter-spacing:4px;opacity:.78;margin-bottom:12px}
 .landing-content h1{font-size:clamp(2.4rem,7vw,5.6rem);line-height:.98;margin:0;font-weight:900;letter-spacing:-3px}
@@ -66,8 +66,8 @@ a{text-decoration:none;color:inherit}
 }
 .brand{display:flex;align-items:center;gap:11px;color:var(--navy)}
 .brand-logo{
-  width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--blue));
-  color:#fff;display:grid;place-items:center;font-weight:900;
+  padding:0 10px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:#fff;display:grid;place-items:center;font-weight:900;font-size:0.85rem;
 }
 .brand small{display:block;color:var(--muted);font-size:.68rem;font-weight:600}
 .main-nav{display:flex;gap:4px;align-items:center}
@@ -113,7 +113,7 @@ main{max-width:1180px;margin:auto;padding:0 22px 50px}
   margin:0 0 22px;color:var(--navy);font-size:1.55rem;letter-spacing:-.5px;
   display:flex;align-items:center;gap:12px
 }
-.sub-title:before{content:"";width:6px;height:28px;border-radius:9px;background:linear-gradient(var(--blue),var(--cyan))}
+.sub-title:before{content:"";width:6px;height:28px;border-radius:99px;background:linear-gradient(var(--blue),var(--cyan))}
 h3{color:var(--navy);margin-top:28px}
 .card p,.card li{color:#4c5870}
 .card strong{color:var(--navy)}
@@ -169,7 +169,7 @@ tbody tr:hover{background:#f8fbff}
   justify-content:space-between;gap:20px;color:var(--muted);font-size:.78rem
 }
 .site-footer strong{display:block;color:var(--navy);font-size:.9rem}
-.site-footer span{display:block}.footer-right{align-self:center}
+.site-footer span{display:block}.footer-right{align-self:center;text-align:right}
 .back-top{
   position:fixed;right:22px;bottom:22px;width:45px;height:45px;border:0;border-radius:50%;
   background:var(--navy);color:#fff;font-size:1.1rem;cursor:pointer;opacity:0;transform:translateY(10px);
@@ -192,6 +192,7 @@ tbody tr:hover{background:#f8fbff}
   .hero-content h2{font-size:2.25rem}.card{padding:22px;border-radius:18px}
   .grid-container{grid-template-columns:1fr}.search-box{flex-direction:column}.search-box button{height:45px}
   .site-footer{padding-left:14px;padding-right:14px;flex-direction:column}
+  .footer-right{text-align:left}
   th,td{font-size:.82rem;padding:11px 12px}
   .landing-content h1{letter-spacing:-1.5px}.landing-content p{font-size:1rem}
 }
@@ -203,7 +204,7 @@ tbody tr:hover{background:#f8fbff}
   <div class="landing-glow glow-one"></div>
   <div class="landing-glow glow-two"></div>
   <div class="landing-content">
-    <div class="brand-mark">SMA 2</div>
+    <div class="brand-mark">SMA NEGERI 2 BITUNG</div>
     <div class="eyebrow">PORTAL INFORMASI AKADEMIK</div>
     <h1>TES KEMAMPUAN<br><span>AKADEMIK</span></h1>
     <p>Informasi TKA & Asesmen Nasional<br>Tahun Ajaran 2026/2027</p>
@@ -217,7 +218,7 @@ tbody tr:hover{background:#f8fbff}
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#top" aria-label="Beranda">
-      <span class="brand-logo">S2</span>
+      <span class="brand-logo">SMAN 2 BITUNG</span>
       <span><b>SMAN 2 BITUNG</b><small>Portal TKA 2026/2027</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
@@ -250,17 +251,8 @@ tbody tr:hover{background:#f8fbff}
     </div>
   </section>
 
-
-    
-    
-
-    
-    
-
-    
     <div class="container">
 
-        
         <section id="tentang" class="card reveal">
             <h2 class="sub-title">Apa itu Tes Kemampuan Akademik (TKA)?</h2>
             <p>TKA adalah asesmen standar nasional yang dirancang untuk mengukur capaian akademik murid pada mata pelajaran tertentu sesuai dengan kurikulum yang berlaku. TKA melengkapi sistem penilaian yang ada dan tidak menggantikan penilaian oleh satuan pendidikan. Hasil TKA tidak menentukan kelulusan murid, karena kelulusan tetap ditentukan oleh pihak sekolah.</p>
@@ -277,7 +269,6 @@ tbody tr:hover{background:#f8fbff}
             </div>
         </section>
 
-        
         <section id="kegunaan" class="card reveal">
             <h2 class="sub-title">Kegunaan Hasil Tes Kemampuan Akademik (TKA)</h2>
             <ul>
@@ -287,7 +278,6 @@ tbody tr:hover{background:#f8fbff}
             </ul>
         </section>
 
-        
         <section id="jadwal" class="card reveal">
             <h2 class="sub-title">Jadwal Pelaksanaan TKA & AN Tahun 2026</h2>
             <div class="table-responsive">
@@ -367,7 +357,6 @@ tbody tr:hover{background:#f8fbff}
             </div>
         </section>
 
-        
         <section id="aturan-mapel" class="card reveal">
             <h2 class="sub-title">Aturan Mata Pelajaran Pilihan Khusus SMA</h2>
             <p>Setiap murid jenjang SMA wajib mengambil 2 (dua) mata pelajaran pilihan sesuai minat yang diujikan dalam TKA. Khusus murid yang mengikuti jalur <strong>SNBP</strong>, wajib mengikuti alur berikut:</p>
@@ -378,8 +367,6 @@ tbody tr:hover{background:#f8fbff}
             </ol>
         </section>
 
-        
-        
 <section class="search-panel reveal">
   <div class="search-heading">
     <span class="search-icon">⌕</span>
@@ -394,10 +381,10 @@ tbody tr:hover{background:#f8fbff}
   </div>
   <div id="searchResult" class="search-result"></div>
 </section>
+
 <section id="pemetaan-jurusan" class="reveal">
             <h2>Daftar Mapel Pilihan TKA / Pendukung Sesuai Jurusan Kuliah</h2>
 
-            
             <div class="section-title">JURUSAN ILMU HUKUM & ILMU SOSIAL</div>
             <div class="table-responsive">
                 <table>
@@ -425,7 +412,6 @@ tbody tr:hover{background:#f8fbff}
                 </table>
             </div>
 
-            
             <div class="section-title">JURUSAN KESEHATAN</div>
             <div class="table-responsive">
                 <table>
@@ -468,7 +454,6 @@ tbody tr:hover{background:#f8fbff}
                 </table>
             </div>
 
-            
             <div class="section-title">JURUSAN TEKNIK</div>
             <div class="table-responsive">
                 <table>
@@ -508,7 +493,6 @@ tbody tr:hover{background:#f8fbff}
                 </table>
             </div>
 
-            
             <div class="section-title">JURUSAN EKONOMI BISNIS</div>
             <div class="table-responsive">
                 <table>
@@ -540,7 +524,6 @@ tbody tr:hover{background:#f8fbff}
             </div>
         </section>
 
-        
         <section id="persiapan" class="card reveal">
             <h2 class="sub-title">Persiapan TKA via Ruang Murid</h2>
             <ul>
@@ -551,29 +534,19 @@ tbody tr:hover{background:#f8fbff}
         </section>
 
     </div>
-
-    
-    
+</main>
 
 <footer class="site-footer">
   <div>
     <strong>SMA Negeri 2 Bitung</strong>
     <span>Portal Informasi TKA & Asesmen Nasional 2026/2027</span>
   </div>
-  <div class="footer-right">Belajar • Bersiap • Berprestasi</div>
-</footer>
-<button id="backTop" class="back-top" aria-label="Kembali ke atas">↑</button>
-
-
-<footer class="site-footer">
-  <div>
-    <strong>SMA Negeri 2 Bitung</strong>
-    <span>Portal Informasi TKA & Asesmen Nasional 2026/2027</span>
+  <div class="footer-right">
+    <strong>Tim Pengembang Kurikulum SMA Negeri 2 Bitung (FT)</strong>
+    <span>Belajar • Bersiap • Berprestasi</span>
   </div>
-  <div class="footer-right">Belajar • Bersiap • Berprestasi</div>
 </footer>
 <button id="backTop" class="back-top" aria-label="Kembali ke atas">↑</button>
-
 
 <script>
 function enterWebsite(){
@@ -614,8 +587,10 @@ function filterRows(){
   });
   result.textContent=q ? `${count} hasil ditemukan.` : '';
 }
-search.addEventListener('input',filterRows);
-clear.addEventListener('click',()=>{search.value='';filterRows();search.focus()});
+if(search){
+  search.addEventListener('input',filterRows);
+  clear.addEventListener('click',()=>{search.value='';filterRows();search.focus()});
+}
 </script>
 
 </body>

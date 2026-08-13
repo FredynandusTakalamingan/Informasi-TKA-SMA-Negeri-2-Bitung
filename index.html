@@ -3,185 +3,541 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mapel Pilihan TKA Sesuai Jurusan Kuliah</title>
+    <title>Informasi TKA T.A. 2026/2027 - SMA Negeri 2 Bitung</title>
     <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #0056b3;
+            --accent-color: #fbd38d;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            margin: 20px;
-            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
         }
-        h1 {
-            text-align: center;
-            color: #1a365d;
-        }
-        .section-title {
-            background-color: #0056b3;
+
+        /* LAYOUT AWAL / LANDING PAGE OVERLAY */
+        #landing-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a365d 0%, #0056b3 100%);
             color: white;
-            padding: 10px 15px;
-            margin-top: 30px;
-            border-radius: 5px 5px 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #landing-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .landing-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .landing-subtitle {
             font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn-enter {
+            background-color: var(--accent-color);
+            color: #1a365d;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-enter:hover {
+            transform: translateY(-3px);
+            background-color: #f6ad55;
+        }
+
+        /* NAVIGATION MENU STICKY */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--secondary-color);
+            color: var(--accent-color);
+        }
+
+        /* CONTAINER & CARDS */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .sub-title {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        .section-title {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 18px;
+            margin-top: 30px;
+            margin-bottom: 0;
+            border-radius: 6px 6px 0 0;
+            font-size: 1.1rem;
             font-weight: bold;
         }
+
+        /* TABLES */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             background-color: white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
+
         th, td {
             border: 1px solid #dddddd;
-            padding: 10px 12px;
+            padding: 12px 15px;
             text-align: left;
+            font-size: 0.95rem;
         }
+
         th {
             background-color: #e9ecef;
             color: #212529;
         }
+
         tr:nth-child(even) {
             background-color: #f8f9fa;
+        }
+
+        /* GRID SYSTEM */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .grid-item {
+            background: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 12px 15px;
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        ul, ol {
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .landing-title {
+                font-size: 1.8rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <h1>Daftar Mapel Pilihan TKA / Pendukung Sesuai Jurusan Kuliah</h1>
+    <!-- OVERLAY / LAYOUT AWAL WEBSITE -->
+    <div id="landing-page">
+        <h1 class="landing-title">SMA Negeri 2 Bitung</h1>
+        <p class="landing-subtitle">Portal Informasi Resmi Tes Kemampuan Akademik (TKA) & Asesmen Nasional (AN) T.A. 2026/2027</p>
+        <button class="btn-enter" onclick="enterWebsite()">Masuk ke Portal Informasi</button>
+    </div>
 
-    <!-- JURUSAN ILMU HUKUM & ILMU SOSIAL -->
-    <div class="section-title">JURUSAN ILMU HUKUM & ILMU SOSIAL</div>
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 40%;">Jurusan</th>
-                <th style="width: 60%;">Mapel TKA / Pendukung</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Hukum</td><td>PPKn, Sejarah, Bahasa Indonesia Tingkat Lanjut</td></tr>
-            <tr><td>Hukum Bisnis</td><td>PPKn, Ekonomi, Bahasa Indonesia Tingkat Lanjut</td></tr>
-            <tr><td>Kriminologi</td><td>Sosiologi, Antropologi, PPKn</td></tr>
-            <tr><td>Ilmu Komunikasi</td><td>Bahasa Indonesia Tingkat Lanjut, Sosiologi, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Ilmu Politik</td><td>PPKn, Sejarah, Sosiologi</td></tr>
-            <tr><td>Ilmu Administrasi Publik</td><td>PPKn, Ekonomi, Bahasa Indonesia Tingkat Lanjut</td></tr>
-            <tr><td>Ilmu Administrasi Niaga</td><td>PPKn, Ekonomi</td></tr>
-            <tr><td>Ilmu Administrasi Negara</td><td>PPKn, Ekonomi, Sosiologi</td></tr>
-            <tr><td>Sosiologi</td><td>Sosiologi, Antropologi, Sejarah</td></tr>
-            <tr><td>Manajemen Pemerintahan</td><td>PPKn, Sosiologi, Sejarah</td></tr>
-            <tr><td>Antropologi</td><td>Antropologi, Sosiologi, Sejarah</td></tr>
-            <tr><td>Ilmu Pemerintahan</td><td>PPKn, Sosiologi, Sejarah</td></tr>
-            <tr><td>Hubungan Internasional</td><td>Bahasa Inggris Tingkat Lanjut, PPKn, Sejarah</td></tr>
-        </tbody>
-    </table>
+    <!-- MENU NAVIGASI (STICKY NAVBAR) -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">SMAN 2 BITUNG - TKA 2026/2027</a>
+        <ul class="nav-links">
+            <li><a href="#tentang">Pengertian & Hukum</a></li>
+            <li><a href="#kegunaan">Kegunaan TKA</a></li>
+            <li><a href="#jadwal">Jadwal & Sesi</a></li>
+            <li><a href="#aturan-mapel">Aturan Mapel</a></li>
+            <li><a href="#pemetaan-jurusan">Pemetaan Jurusan</a></li>
+            <li><a href="#persiapan">Ruang Murid</a></li>
+        </ul>
+    </nav>
 
-    <!-- JURUSAN KESEHATAN -->
-    <div class="section-title">JURUSAN KESEHATAN</div>
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 40%;">Jurusan</th>
-                <th style="width: 60%;">Mapel TKA / Pendukung</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Pendidikan Dokter</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Pendidikan Dokter Gigi</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Pendidikan Dokter Hewan</td><td>Biologi, Kimia, Fisika</td></tr>
-            <tr><td>Keperawatan</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Kimia</td></tr>
-            <tr><td>Kebidanan</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Kimia</td></tr>
-            <tr><td>Kesehatan Masyarakat</td><td>Biologi, Sosiologi, Geografi</td></tr>
-            <tr><td>Farmasi</td><td>Kimia, Biologi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Kesehatan Hewan</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Gizi</td><td>Biologi, Kimia, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Kesehatan dan Keselamatan Kerja</td><td>Biologi, Kimia, Geografi</td></tr>
-            <tr><td>Analisis Farmasi dan Makanan</td><td>Kimia, Biologi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Ilmu Biomedis</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut / Fisika</td></tr>
-            <tr><td>Laboratorium Sains</td><td>Biologi, Kimia, Fisika</td></tr>
-            <tr><td>Terapi Okupasi</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Sosiologi</td></tr>
-            <tr><td>Fisioterapi</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Kimia</td></tr>
-            <tr><td>Terapi Gigi</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Higiene Gigi</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Promosi Kesehatan</td><td>Biologi, Sosiologi, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Teknologi Radiologi Pencitraan</td><td>Fisika, Biologi, Kimia</td></tr>
-            <tr><td>Teknologi Kedokteran</td><td>Biologi, Kimia, Fisika</td></tr>
-            <tr><td>Manajemen Informasi Kesehatan</td><td>Biologi, Matematika Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Teknologi Veteriner</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Teknologi Laboratorium Medis</td><td>Biologi, Kimia, Fisika</td></tr>
-            <tr><td>Kesehatan Lingkungan</td><td>Biologi, Geografi, Kimia</td></tr>
-            <tr><td>Reproduksi Hewan</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Rekam Medis dan Informasi Kesehatan</td><td>Biologi, Matematika Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Pengobatan Tradisional Indonesia</td><td>Biologi, Kimia</td></tr>
-            <tr><td>Psikologi</td><td>Sosiologi, Bahasa Indonesia Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
-        </tbody>
-    </table>
+    <!-- KONTEN UTAMA -->
+    <div class="container">
 
-    <!-- JURUSAN TEKNIK -->
-    <div class="section-title">JURUSAN TEKNIK</div>
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 40%;">Jurusan</th>
-                <th style="width: 60%;">Mapel TKA / Pendukung</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Teknik Sipil</td><td>Matematika Tingkat Lanjut, Fisika, Geografi</td></tr>
-            <tr><td>Teknik Industri</td><td>Matematika Tingkat Lanjut, Fisika, Ekonomi</td></tr>
-            <tr><td>Teknik Mesin</td><td>Matematika Tingkat Lanjut, Fisika, Kimia</td></tr>
-            <tr><td>Teknik Kimia</td><td>Kimia, Matematika Tingkat Lanjut, Fisika</td></tr>
-            <tr><td>Teknik Elektro</td><td>Fisika, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Teknik Lingkungan</td><td>Biologi, Kimia, Fisika</td></tr>
-            <tr><td>Teknik Pertanian</td><td>Biologi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Teknik Geofisika</td><td>Fisika, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Teknik Pertambangan</td><td>Biologi, Kimia, Fisika</td></tr>
-            <tr><td>Teknik Geologi</td><td>Geografi, Biologi, Kimia</td></tr>
-            <tr><td>Teknik Komputer</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
-            <tr><td>Teknik Listrik</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
-            <tr><td>Teknik Informatika / Informasi</td><td>Matematika Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Teknik Material</td><td>Matematika Tingkat Lanjut, Kimia, Fisika</td></tr>
-            <tr><td>Teknik Logistik</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
-            <tr><td>Teknik Sistem Perkapalan</td><td>Matematika Tingkat Lanjut, Fisika, Geografi</td></tr>
-            <tr><td>Teknik Sistem Energi</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
-            <tr><td>Teknik Telekomunikasi</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
-            <tr><td>Teknik Perkeretaapian</td><td>Matematika Tingkat Lanjut, Fisika, Geografi</td></tr>
-            <tr><td>Teknik Nuklir</td><td>Matematika Tingkat Lanjut, Fisika, Kimia</td></tr>
-            <tr><td>Teknik Kelautan</td><td>Fisika, Geografi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Teknik Bangunan dan Gedung</td><td>Matematika Tingkat Lanjut, Fisika, Kimia</td></tr>
-            <tr><td>Rekayasa Keselamatan Kebakaran</td><td>Fisika, Kimia, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Rekayasa Manufaktur</td><td>Fisika, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Rekayasa Minyak dan Gas</td><td>Fisika, Kimia, Geografi</td></tr>
-        </tbody>
-    </table>
+        <!-- SECTION 1: PENGERTIAN & HUKUM -->
+        <section id="tentang" class="card">
+            <h2 class="sub-title">Apa itu Tes Kemampuan Akademik (TKA)?</h2>
+            <p>TKA adalah asesmen standar nasional yang dirancang untuk mengukur capaian akademik murid pada mata pelajaran tertentu sesuai dengan kurikulum yang berlaku. TKA melengkapi sistem penilaian yang ada dan tidak menggantikan penilaian oleh satuan pendidikan. Hasil TKA tidak menentukan kelulusan murid, karena kelulusan tetap ditentukan oleh pihak sekolah.</p>
+            
+            <h3>Landasan Hukum & Otoritas Pelaksanaan 2026</h3>
+            <ul>
+                <li><strong>Permendikdasmen No. 9 Tahun 2025:</strong> Tentang Tes Kemampuan Akademik (TKA).</li>
+                <li><strong>Permendikdasmen No. 9 Tahun 2026:</strong> Perubahan AN atas Permendikbudristek No. 17/2021.</li>
+                <li><strong>Kepmendikdasmen No. 56 Tahun 2026:</strong> Pedoman Penyelenggaraan TKA dan AN.</li>
+                <li><strong>Keputusan Kepala BKPDM No. 017/F/AN/2026:</strong> Petunjuk Teknis Penyelenggaraan.</li>
+            </ul>
+            <div class="alert-warning">
+                <strong>Pengabutan Aturan Lama:</strong> Surat Kepala BSKAP tanggal 6 Februari 2026 perihal Pelaksanaan TKA dan Sulingjar 2026 dinyatakan TIDAK BERLAKU LAGI.
+            </div>
+        </section>
 
-    <!-- JURUSAN EKONOMI BISNIS -->
-    <div class="section-title">JURUSAN EKONOMI BISNIS</div>
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 40%;">Jurusan</th>
-                <th style="width: 60%;">Mapel TKA / Pendukung</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Ekonomi Pembangunan / Ilmu Ekonomi / Ekonomi dan Perpajakan</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Manajemen / Manajemen Perusahaan</td><td>Ekonomi, Bahasa Inggris Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
-            <tr><td>Akuntansi / Akuntansi Perpajakan / Perbankan dan Keuangan / Keuangan Daerah</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
-            <tr><td>Ekonomi Islam</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Manajemen Bisnis Digital / Bisnis Digital / Kewirausahaan</td><td>Ekonomi, Proyek Kreatif dan Kewirausahaan</td></tr>
-            <tr><td>Manajemen Bisnis Pariwisata / Manajemen Pemasaran Wisata</td><td>Ekonomi, Bahasa Inggris Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
-            <tr><td>Administrasi Perpajakan</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Administrasi Perhotelan</td><td>Bahasa Inggris Tingkat Lanjut, Ekonomi, Proyek Kreatif dan Kewirausahaan</td></tr>
-            <tr><td>Manajemen Pemasaran</td><td>Ekonomi, Matematika Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
-            <tr><td>Manajemen Pajak</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
-            <tr><td>Administrasi Rumah Sakit</td><td>Ekonomi, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Administrasi Asuransi dan Aktuaria</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
-            <tr><td>Administrasi Perkantoran Digital</td><td>Proyek Kreatif dan Kewirausahaan, Ekonomi, Bahasa Inggris Tingkat Lanjut</td></tr>
-            <tr><td>Manajemen Informasi / Manajemen Penilaian Properti</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
-            <tr><td>Manajemen Keuangan dan Arsip</td><td>Ekonomi, Proyek Kreatif dan Kewirausahaan</td></tr>
-            <tr><td>Manajemen Resort dan Leisure</td><td>Bahasa Inggris Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
-        </tbody>
-    </table>
+        <!-- SECTION 2: KEGUNAAN TKA -->
+        <section id="kegunaan" class="card">
+            <h2 class="sub-title">Kegunaan Hasil Tes Kemampuan Akademik (TKA)</h2>
+            <ul>
+                <li>Bahan validator nilai rapor pada jalur Seleksi Nasional Berdasarkan Prestasi (SNBP).</li>
+                <li>Pertimbangan masuk Perguruan Tinggi Negeri (PTN) melalui jalur Mandiri, sesuai kebijakan masing-masing PTN.</li>
+                <li>Pertimbangan masuk Perguruan Tinggi Swasta (PTS), sesuai kebijakan masing-masing PTS.</li>
+            </ul>
+        </section>
 
+        <!-- SECTION 3: JADWAL & SESI -->
+        <section id="jadwal" class="card">
+            <h2 class="sub-title">Jadwal Pelaksanaan TKA & AN Tahun 2026</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tahapan / Fase</th>
+                            <th>Kegiatan</th>
+                            <th>Jadwal Pelaksanaan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fase 1</strong></td>
+                            <td>Pendaftaran Peserta TKA dan AN</td>
+                            <td>27 Juli – 27 September 2026</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>Fase 2</strong></td>
+                            <td>Simulasi TKA dan AN secara Nasional</td>
+                            <td>21 – 27 September 2026</td>
+                        </tr>
+                        <tr>
+                            <td>Gladi Bersih (Gelombang 1 & 2)</td>
+                            <td>5 – 11 Okt (Gel 1) & 12 – 18 Okt 2026 (Gel 2)</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>Fase 3</strong></td>
+                            <td>Pelaksanaan Utama Reguler (Gelombang 1 & 2)</td>
+                            <td>26 – 29 Okt (Gel 1) & 2 – 5 Nov 2026 (Gel 2)</td>
+                        </tr>
+                        <tr>
+                            <td>Weekend Utama Mapel Wajib</td>
+                            <td>31 Oktober – 1 November 2026</td>
+                        </tr>
+                        <tr>
+                            <td>Weekend Utama Mapel Pilihan</td>
+                            <td>7 – 8 November 2026</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>Fase 4</strong></td>
+                            <td>Pelaksanaan Susulan Reguler</td>
+                            <td>16 – 19 Nov (Gel 1) & 23 – 26 Nov 2026 (Gel 2)</td>
+                        </tr>
+                        <tr>
+                            <td>Pelaksanaan Susulan Khusus (Weekend)</td>
+                            <td>21 – 22 Nov (Wajib) & 28 – 29 Nov 2026 (Pilihan)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fase 5</strong></td>
+                            <td>Pengumuman Hasil TKA</td>
+                            <td>23 Desember 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top: 25px;">Struktur Sesi Harian & Alokasi Waktu Tes (WITA)</h3>
+            <div class="grid-container">
+                <div class="grid-item">
+                    <strong>Waktu Sesi Tes (WITA):</strong>
+                    <ul>
+                        <li><strong>Sesi 1:</strong> 08:00 WITA</li>
+                        <li><strong>Sesi 2:</strong> 10:30 WITA</li>
+                        <li><strong>Sesi 3:</strong> 13:00 WITA</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <strong>Alokasi Waktu Per Hari:</strong>
+                    <ul>
+                        <li><strong>Hari I:</strong> Latihan (5m), B. Indonesia Wajib & Literasi (75m), Survei Karakter (25m).</li>
+                        <li><strong>Hari II:</strong> Latihan (5m), B. Inggris Wajib (75m), Sulingjar (25m).</li>
+                        <li><strong>Hari III:</strong> Latihan (5m), Matematika Wajib & Numerasi (75m).</li>
+                        <li><strong>Hari IV:</strong> Latihan (5m), Mapel Pilihan 1 (60m), Mapel Pilihan 2 (60m).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ATURAN MAPEL PILIHAN -->
+        <section id="aturan-mapel" class="card">
+            <h2 class="sub-title">Aturan Mata Pelajaran Pilihan Khusus SMA</h2>
+            <p>Setiap murid jenjang SMA wajib mengambil 2 (dua) mata pelajaran pilihan sesuai minat yang diujikan dalam TKA. Khusus murid yang mengikuti jalur <strong>SNBP</strong>, wajib mengikuti alur berikut:</p>
+            <ol>
+                <li>Tentukan program studi (jurusan) yang diminati.</li>
+                <li>Cek daftar mata pelajaran pilihan yang sesuai dengan program studi pilihan (mengacu Kepmendikdasmen No. 102/M/2025).</li>
+                <li>Jika pada program studi pilihan hanya tercantum 1 (satu) mata pelajaran, murid wajib mengambil mata pelajaran tersebut dan memilih 1 (satu) mata pelajaran lain dari daftar pilihan yang tersedia.</li>
+            </ol>
+        </section>
+
+        <!-- SECTION 5: PEMETAAN JURUSAN -->
+        <section id="pemetaan-jurusan">
+            <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 20px;">Daftar Mapel Pilihan TKA / Pendukung Sesuai Jurusan Kuliah</h2>
+
+            <!-- JURUSAN ILMU HUKUM & ILMU SOSIAL -->
+            <div class="section-title">JURUSAN ILMU HUKUM & ILMU SOSIAL</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Jurusan</th>
+                            <th style="width: 60%;">Mapel TKA / Pendukung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Hukum</td><td>PPKn, Sejarah, Bahasa Indonesia Tingkat Lanjut</td></tr>
+                        <tr><td>Hukum Bisnis</td><td>PPKn, Ekonomi, Bahasa Indonesia Tingkat Lanjut</td></tr>
+                        <tr><td>Kriminologi</td><td>Sosiologi, Antropologi, PPKn</td></tr>
+                        <tr><td>Ilmu Komunikasi</td><td>Bahasa Indonesia Tingkat Lanjut, Sosiologi, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Ilmu Politik</td><td>PPKn, Sejarah, Sosiologi</td></tr>
+                        <tr><td>Ilmu Administrasi Publik</td><td>PPKn, Ekonomi, Bahasa Indonesia Tingkat Lanjut</td></tr>
+                        <tr><td>Ilmu Administrasi Niaga</td><td>PPKn, Ekonomi</td></tr>
+                        <tr><td>Ilmu Administrasi Negara</td><td>PPKn, Ekonomi, Sosiologi</td></tr>
+                        <tr><td>Sosiologi</td><td>Sosiologi, Antropologi, Sejarah</td></tr>
+                        <tr><td>Manajemen Pemerintahan</td><td>PPKn, Sosiologi, Sejarah</td></tr>
+                        <tr><td>Antropologi</td><td>Antropologi, Sosiologi, Sejarah</td></tr>
+                        <tr><td>Ilmu Pemerintahan</td><td>PPKn, Sosiologi, Sejarah</td></tr>
+                        <tr><td>Hubungan Internasional</td><td>Bahasa Inggris Tingkat Lanjut, PPKn, Sejarah</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- JURUSAN KESEHATAN -->
+            <div class="section-title">JURUSAN KESEHATAN</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Jurusan</th>
+                            <th style="width: 60%;">Mapel TKA / Pendukung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pendidikan Dokter</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Pendidikan Dokter Gigi</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Pendidikan Dokter Hewan</td><td>Biologi, Kimia, Fisika</td></tr>
+                        <tr><td>Keperawatan</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Kimia</td></tr>
+                        <tr><td>Kebidanan</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Kimia</td></tr>
+                        <tr><td>Kesehatan Masyarakat</td><td>Biologi, Sosiologi, Geografi</td></tr>
+                        <tr><td>Farmasi</td><td>Kimia, Biologi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Kesehatan Hewan</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Gizi</td><td>Biologi, Kimia, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Kesehatan dan Keselamatan Kerja</td><td>Biologi, Kimia, Geografi</td></tr>
+                        <tr><td>Analisis Farmasi dan Makanan</td><td>Kimia, Biologi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Ilmu Biomedis</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut / Fisika</td></tr>
+                        <tr><td>Laboratorium Sains</td><td>Biologi, Kimia, Fisika</td></tr>
+                        <tr><td>Terapi Okupasi</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Sosiologi</td></tr>
+                        <tr><td>Fisioterapi</td><td>Biologi, Bahasa Inggris Tingkat Lanjut, Kimia</td></tr>
+                        <tr><td>Terapi Gigi</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Higiene Gigi</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Promosi Kesehatan</td><td>Biologi, Sosiologi, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Teknologi Radiologi Pencitraan</td><td>Fisika, Biologi, Kimia</td></tr>
+                        <tr><td>Teknologi Kedokteran</td><td>Biologi, Kimia, Fisika</td></tr>
+                        <tr><td>Manajemen Informasi Kesehatan</td><td>Biologi, Matematika Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Teknologi Veteriner</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Teknologi Laboratorium Medis</td><td>Biologi, Kimia, Fisika</td></tr>
+                        <tr><td>Kesehatan Lingkungan</td><td>Biologi, Geografi, Kimia</td></tr>
+                        <tr><td>Reproduksi Hewan</td><td>Biologi, Kimia, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Rekam Medis dan Informasi Kesehatan</td><td>Biologi, Matematika Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Pengobatan Tradisional Indonesia</td><td>Biologi, Kimia</td></tr>
+                        <tr><td>Psikologi</td><td>Sosiologi, Bahasa Indonesia Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- JURUSAN TEKNIK -->
+            <div class="section-title">JURUSAN TEKNIK</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Jurusan</th>
+                            <th style="width: 60%;">Mapel TKA / Pendukung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Teknik Sipil</td><td>Matematika Tingkat Lanjut, Fisika, Geografi</td></tr>
+                        <tr><td>Teknik Industri</td><td>Matematika Tingkat Lanjut, Fisika, Ekonomi</td></tr>
+                        <tr><td>Teknik Mesin</td><td>Matematika Tingkat Lanjut, Fisika, Kimia</td></tr>
+                        <tr><td>Teknik Kimia</td><td>Kimia, Matematika Tingkat Lanjut, Fisika</td></tr>
+                        <tr><td>Teknik Elektro</td><td>Fisika, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Teknik Lingkungan</td><td>Biologi, Kimia, Fisika</td></tr>
+                        <tr><td>Teknik Pertanian</td><td>Biologi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Teknik Geofisika</td><td>Fisika, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Teknik Pertambangan</td><td>Biologi, Kimia, Fisika</td></tr>
+                        <tr><td>Teknik Geologi</td><td>Geografi, Biologi, Kimia</td></tr>
+                        <tr><td>Teknik Komputer</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
+                        <tr><td>Teknik Listrik</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
+                        <tr><td>Teknik Informatika / Informasi</td><td>Matematika Tingkat Lanjut, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Teknik Material</td><td>Matematika Tingkat Lanjut, Kimia, Fisika</td></tr>
+                        <tr><td>Teknik Logistik</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
+                        <tr><td>Teknik Sistem Perkapalan</td><td>Matematika Tingkat Lanjut, Fisika, Geografi</td></tr>
+                        <tr><td>Teknik Sistem Energi</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
+                        <tr><td>Teknik Telekomunikasi</td><td>Matematika Tingkat Lanjut, Fisika</td></tr>
+                        <tr><td>Teknik Perkeretaapian</td><td>Matematika Tingkat Lanjut, Fisika, Geografi</td></tr>
+                        <tr><td>Teknik Nuklir</td><td>Matematika Tingkat Lanjut, Fisika, Kimia</td></tr>
+                        <tr><td>Teknik Kelautan</td><td>Fisika, Geografi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Teknik Bangunan dan Gedung</td><td>Matematika Tingkat Lanjut, Fisika, Kimia</td></tr>
+                        <tr><td>Rekayasa Keselamatan Kebakaran</td><td>Fisika, Kimia, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Rekayasa Manufaktur</td><td>Fisika, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Rekayasa Minyak dan Gas</td><td>Fisika, Kimia, Geografi</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- JURUSAN EKONOMI BISNIS -->
+            <div class="section-title">JURUSAN EKONOMI BISNIS</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Jurusan</th>
+                            <th style="width: 60%;">Mapel TKA / Pendukung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ekonomi Pembangunan / Ilmu Ekonomi / Ekonomi dan Perpajakan</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Manajemen / Manajemen Perusahaan</td><td>Ekonomi, Bahasa Inggris Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
+                        <tr><td>Akuntansi / Akuntansi Perpajakan / Perbankan dan Keuangan / Keuangan Daerah</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
+                        <tr><td>Ekonomi Islam</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Manajemen Bisnis Digital / Bisnis Digital / Kewirausahaan</td><td>Ekonomi, Proyek Kreatif dan Kewirausahaan</td></tr>
+                        <tr><td>Manajemen Bisnis Pariwisata / Manajemen Pemasaran Wisata</td><td>Ekonomi, Bahasa Inggris Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
+                        <tr><td>Administrasi Perpajakan</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Administrasi Perhotelan</td><td>Bahasa Inggris Tingkat Lanjut, Ekonomi, Proyek Kreatif dan Kewirausahaan</td></tr>
+                        <tr><td>Manajemen Pemasaran</td><td>Ekonomi, Matematika Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
+                        <tr><td>Manajemen Pajak</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
+                        <tr><td>Administrasi Rumah Sakit</td><td>Ekonomi, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Administrasi Asuransi dan Aktuaria</td><td>Matematika Tingkat Lanjut, Ekonomi</td></tr>
+                        <tr><td>Administrasi Perkantoran Digital</td><td>Proyek Kreatif dan Kewirausahaan, Ekonomi, Bahasa Inggris Tingkat Lanjut</td></tr>
+                        <tr><td>Manajemen Informasi / Manajemen Penilaian Properti</td><td>Ekonomi, Matematika Tingkat Lanjut</td></tr>
+                        <tr><td>Manajemen Keuangan dan Arsip</td><td>Ekonomi, Proyek Kreatif dan Kewirausahaan</td></tr>
+                        <tr><td>Manajemen Resort dan Leisure</td><td>Bahasa Inggris Tingkat Lanjut, Proyek Kreatif dan Kewirausahaan</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 6: PERSIAPAN RUANG MURID -->
+        <section id="persiapan" class="card" style="margin-top: 30px;">
+            <h2 class="sub-title">Persiapan TKA via Ruang Murid</h2>
+            <ul>
+                <li><strong>Bagi Guru:</strong> Mendampingi murid dengan metode belajar yang fleksibel dan memanfaatkan Sumber Belajar Ruang Murid.</li>
+                <li><strong>Bagi Murid:</strong> Belajar mandiri atau kelompok melalui fitur Sumber Belajar dan Latihan Soal TKA.</li>
+                <li><strong>Bagi Orang Tua:</strong> Mendampingi anak belajar di rumah serta memberikan dukungan emosional.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT UNTUK MASUK KE WEBSITE -->
+    <script>
+        function enterWebsite() {
+            document.getElementById('landing-page').classList.add('hidden');
+        }
+    </script>
 </body>
 </html>
